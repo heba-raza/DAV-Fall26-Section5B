@@ -1,0 +1,16 @@
+
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "https://raw.githubusercontent.com/heba-raza/echolocation-click-detection/refs/heads/main/air_quality.csv",
+    "format": {"type": "csv"}
+  },
+  "mark": "point",
+  "encoding": {
+    "x": {"field": "date", "type": "temporal"},
+    "y": {"field": "pm25", "type": "quantitative"},
+    "color": {"field": "station", "type": "nominal"}
+  }
+}
+
+

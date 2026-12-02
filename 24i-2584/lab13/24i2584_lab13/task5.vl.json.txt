@@ -1,0 +1,39 @@
+
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "https://raw.githubusercontent.com/heba-raza/echolocation-click-detection/refs/heads/main/air_quality.csv",
+    "format": {"type": "csv"}
+  },
+  "transform": [
+    {"filter": "isValid(datum.pm25)"}
+  ],
+  "mark": {
+    "type": "point",
+    "filled": true,
+    "size": 65
+  },
+  "encoding": {
+    "x": {
+      "field": "wind_speed_kmh",
+      "type": "quantitative",
+      "title": "Wind Speed (km/h)"
+    },
+    "y": {
+      "field": "pm25",
+      "type": "quantitative",
+      "title": "PM2.5"
+    },
+    "color": {
+      "field": "station",
+      "type": "nominal",
+      "title": "Station"
+    },
+    "tooltip": [
+      {"field": "station", "type": "nominal"},
+      {"field": "wind_speed_kmh", "type": "quantitative"},
+      {"field": "pm25", "type": "quantitative"}
+    ]
+  },
+  "title": "Wind Speed vs PM2.5"
+}

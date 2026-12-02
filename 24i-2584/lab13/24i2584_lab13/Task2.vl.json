@@ -1,0 +1,41 @@
+
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "https://raw.githubusercontent.com/heba-raza/echolocation-click-detection/refs/heads/main/air_quality.csv",
+    "format": {"type": "csv"}
+  },
+  "transform": [
+    {"filter": "isValid(datum.pm25)"}
+  ],
+  "mark": "bar",
+  "encoding": {
+    "x": {
+      "field": "station",
+      "type": "nominal",
+      "sort": "-y",
+      "title": "Monitoring Station"
+    },
+    "y": {
+      "aggregate": "mean",
+      "field": "pm25",
+      "type": "quantitative",
+      "title": "Average PM2.5"
+    },
+    "color": {
+      "field": "station",
+      "type": "nominal",
+      "legend": null
+    },
+    "tooltip": [
+      {"field": "station", "type": "nominal"},
+      {
+        "aggregate": "mean",
+        "field": "pm25",
+        "type": "quantitative",
+        "title": "Average PM2.5"
+      }
+    ]
+  },
+  "title": "Average PM2.5 by Monitoring Station"
+}
